@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hackathon Mini Project</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+  <div class="flex items-center justify-center h-screen">
+    <div class="bg-white p-6 rounded shadow w-80">
+
+      <h1 class="text-xl font-bold text-center mb-4">
+        Name Analyzer
+      </h1>
+
+      <input 
+        id="nameInput"
+        class="w-full border p-2 rounded mb-3"
+        placeholder="Enter your name"
+      />
+
+      <button 
+        onclick="analyzeName()"
+        class="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
+      >
+        Analyze
+      </button>
+
+      <p id="result" class="text-center mt-4 text-gray-700"></p>
+
+    </div>
+  </div>
+
+  <script>
+    function analyzeName() {
+      let name = document.getElementById("nameInput").value;
+      let result = document.getElementById("result");
+
+      if (name === "") {
+        result.innerText = "Please enter a name";
+        return;
+      }
+
+      result.innerText = "Analyzing...";
+
+      // Simulate API call
+      setTimeout(() => {
+        result.innerText = `Hello ${name}, your name has ${name.length} characters!`;
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
